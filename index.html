@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Bite | SMIU Canteen</title>
+  <!-- Bootstrap 5.3.3 (Lab 10) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Own stylesheet, linked AFTER Bootstrap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== NAVBAR (collapses on phone) ===== -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">
+        <span class="brand-mark">CB</span>
+        <span><strong>Campus</strong> Bite</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#checkout">Checkout</a></li>
+        </ul>
+        <button id="darkToggle" class="theme-btn" type="button" aria-label="Toggle dark mode">
+          <span class="theme-icon">☾</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header id="home" class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-copy">
+          <span class="eyebrow">Fresh • Fast • Campus ready</span>
+          <h1>Good food.<br><span>Zero waiting.</span></h1>
+          <p>Skip the queue and order your favourite campus meal in a few taps.</p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn hero-primary">Explore menu <span>→</span></a>
+            <button id="specialBtn" class="btn hero-secondary" type="button">Today's special</button>
+          </div>
+          <div id="specialBox" class="special-box">
+            <span class="special-emoji">🍛</span>
+            <div><small>Today's combo</small><strong>Chicken Biryani + Drink</strong></div>
+            <span class="special-price">Rs. 450</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Featured food">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="hero-food"><span>🍛</span></div>
+          <div class="floating-card floating-rating"><strong>4.8</strong><span>★</span><small>Student rating</small></div>
+          <div class="floating-card floating-time"><strong>15 min</strong><small>Avg. pickup</small></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container my-5">
+    <div class="row g-4">
+
+      <!-- ===== MENU COLUMN ===== -->
+      <section id="menu" class="col-lg-8">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">What are you craving?</span>
+            <h2>Popular menu</h2>
+          </div>
+        </div>
+
+        <!-- Own feature: live search + category filter -->
+        <div class="row g-2 mb-3">
+          <div class="col-md-6">
+            <input type="text" id="searchInput" class="form-control" placeholder="Search food (e.g. biryani)">
+          </div>
+          <div class="col-md-6">
+            <div class="btn-group w-100" role="group" aria-label="Category filter">
+              <button type="button" class="filter-btn active" data-filter="all">All</button>
+              <button type="button" class="filter-btn" data-filter="meals">Meals</button>
+              <button type="button" class="filter-btn" data-filter="snacks">Snacks</button>
+              <button type="button" class="filter-btn" data-filter="drinks">Drinks</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="addedAlert" class="alert alert-success py-2" role="alert"></div>
+        <p id="noResults" class="text-muted">No items found.</p>
+
+        <!-- Cards are created by JavaScript from the menuItems array -->
+        <div id="menuGrid" class="row g-3"></div>
+      </section>
+
+      <!-- ===== CART + CHECKOUT COLUMN ===== -->
+      <aside class="col-lg-4" id="checkout">
+        <div class="card cart-card shadow-sm">
+          <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+            <span class="fw-bold">Your Cart</span>
+            <span id="cartCount" class="badge bg-warning text-dark">0</span>
+          </div>
+          <div class="card-body">
+            <p id="emptyMsg" class="text-muted mb-2">Your cart is empty.</p>
+            <ul id="cartList" class="list-group mb-3"></ul>
+            <div class="d-flex justify-content-between fs-5 fw-bold mb-3">
+              <span>Total</span><span id="cartTotal">Rs. 0</span>
+            </div>
+            <button id="clearBtn" class="btn btn-sm btn-outline-danger w-100 mb-3" type="button">Clear cart</button>
+
+            <h5>Place order</h5>
+            <!-- novalidate: we do our own validation in JavaScript -->
+            <form id="orderForm" novalidate>
+              <div id="formErrors" class="alert alert-danger" role="alert"></div>
+              <div id="formSuccess" class="alert alert-success" role="alert"></div>
+              <div class="mb-2">
+                <label for="fullName" class="form-label">Full name</label>
+                <input type="text" id="fullName" class="form-control" placeholder="Asim Siddiqui">
+              </div>
+              <div class="mb-2">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" class="form-control" placeholder="you@example.com">
+              </div>
+              <div class="mb-3">
+                <label for="password" class="form-label">Password (min 6 characters)</label>
+                <input type="password" id="password" class="form-control">
+              </div>
+              <button id="orderBtn" type="submit" class="btn btn-success w-100">Place order</button>
+            </form>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="bg-dark text-white-50 text-center py-3">
+    <small>&copy; 2026 SMIU Canteen Ordering &mdash; Web Engineering Open Task</small>
+  </footer>
+
+  <!-- ===== MODAL: order confirmation ===== -->
+  <div class="modal fade" id="orderModal" tabindex="-1" aria-labelledby="orderModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="orderModalLabel">Order placed ✅</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="orderSummary"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-success" data-bs-dismiss="modal">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery first, then Bootstrap bundle, then our script -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
